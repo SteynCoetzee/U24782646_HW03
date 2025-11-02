@@ -1,0 +1,25 @@
+﻿
+@model IEnumerable<System.IO.FileInfo>
+
+<table class="table table-sm table-striped mt-3">
+    <thead class="table-dark">
+        <tr><th>Filename</th><th>Created</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.Name</td>
+                <td>@f.CreationTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td class="text-end">
+                    <a href="@Url.Action("DownloadFile", "Home", new { name = f.Name })"
+                       class="btn btn-sm btn-success">Download</a>
+                    <a href="@Url.Action("DeleteFile", "Home", new { name = f.Name })"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this file?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

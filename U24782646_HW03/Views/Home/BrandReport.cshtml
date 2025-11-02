@@ -1,0 +1,110 @@
+﻿@model IEnumerable<u24782646_HW03.ViewModels.BrandReportVm>
+
+@{
+    ViewBag.Title = "Products per Brand";
+    var labels = string.Join(",", Model.Select(m => "'" + m.Brand + "'"));
+    var data = string.Join(",", Model.Select(m => m.Count));
+}
+
+<h2 class="mb-3 text-primary">Products per Brand</h2>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Brand</th>
+            <th class="text-end">Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.Brand</td>
+                <td class="text-end">@row.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<hr />
+<h4 class="mt-4 text-secondary">Chart View</h4>
+<div class="bg-white border rounded shadow-sm p-3 text-center">
+    <canvas id="brandChart" height="120"></canvas>
+</div>
+
+
+<hr />
+<h4 class="mt-4 text-secondary">Save Report</h4>
+<form id="saveForm" method="post" action="@Url.Action("SaveReport", "Home")" class="row g-2 align-items-end">
+    <input type="hidden" name="reportSource" value="brand" />
+    <input type="hidden" name="chartImage" id="chartImage" />
+
+    <div class="col-md-5">
+        <label class="form-label fw-bold">File Name</label>
+        <input type="text" name="reportName" class="form-control" placeholder="Enter report name" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label fw-bold">File Type</label>
+        <select name="reportType" id="reportType" class="form-select">
+            <option value="pdf">PDF (includes chart)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="csv">CSV</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary fw-bold">Save</button>
+    </div>
+</form>
+
+
+<hr />
+<h4 class="mt-4 text-secondary">📂 Document Archive</h4>
+<div class="border rounded shadow-sm p-2 bg-light" id="archiveArea">
+    @Html.Action("ArchiveList", "Home")
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        
+        const labels = [@Html.Raw(labels)];
+        const data = [@Html.Raw(data)];
+
+        const brandChart = new Chart(document.getElementById('brandChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Products per Brand',
+                    data: data,
+                    backgroundColor: 'rgba(13,110,253,0.5)',
+                    borderColor: 'rgba(13,110,253,1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Products per Brand',
+                        font: { size: 18 }
+                    }
+                },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        
+        $("#saveForm").on("submit", function (e) {
+            const type = $("#reportType").val();
+            if (type.toLowerCase() === "pdf") {
+                const chartCanvas = document.getElementById("brandChart");
+                const imgData = chartCanvas.toDataURL("image/png");
+                $("#chartImage").val(imgData);
+            }
+        });
+    </script>
+}

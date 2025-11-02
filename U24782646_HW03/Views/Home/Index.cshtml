@@ -1,0 +1,50 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4 text-center fw-bold">BikeStore Dashboard</h2>
+
+    <div class="row g-4">
+        <!-- Products Card -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-primary fw-bold">Products</h5>
+                    <p class="display-5 fw-bold text-dark">@ViewBag.ProductCount</p>
+                    <a href="@Url.Action("Index", "Products")" class="btn btn-outline-primary">Manage</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Card -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-success fw-bold">Customers</h5>
+                    <p class="display-5 fw-bold text-dark">@ViewBag.CustomerCount</p>
+                    <a href="@Url.Action("Index", "Customers")" class="btn btn-outline-success">Manage</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Card -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-warning fw-bold">Staff</h5>
+                    <p class="display-5 fw-bold text-dark">@ViewBag.StaffCount</p>
+                    <a href="@Url.Action("Index", "Staffs")" class="btn btn-outline-warning">Manage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="text-center">
+        <h4>Reports</h4>
+        <a href="@Url.Action("BrandReport", "Home")" class="btn btn-primary mx-2">Products per Brand</a>
+        <a href="@Url.Action("CategoryReport", "Home")" class="btn btn-success mx-2">Products per Category</a>
+    </div>
+</div>

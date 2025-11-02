@@ -1,0 +1,112 @@
+﻿@{
+    Layout = null;
+    var title = ViewBag.Title as string ?? "BikeStore RAD System";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+
+    
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+    
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        footer {
+            background-color: #212529;
+            color: #ccc;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        nav a.nav-link.active {
+            font-weight: bold;
+            color: #fff !important;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="@Url.Action("Index", "Home")">
+                <i class="bi bi-bicycle"></i> BikeStore
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                    <a class="nav-link" href="@Url.Action("Maintain", "Home")">Maintain</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarReport" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Reports
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarReport">
+                            <li><a class="dropdown-item" href="@Url.Action("BrandReport", "Home")">Products per Brand</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("CategoryReport", "Home")">Products per Category</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Products")">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Brands")">Brands</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Categories")">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Customers")">Customers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Staffs")">Staff</a>
+                    </li>
+                    
+
+                    
+                    
+                </ul>
+
+                
+                <span class="navbar-text text-light small">
+                    @DateTime.Now.ToString("yyyy-MM-dd")
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    
+    <footer>
+        &copy; @DateTime.Now.Year - BikeStore RAD System by <strong>Steyn Coetzee (u24782646)</strong> |
+        <span class="text-muted">INF 272 Assignment 3 – Bonus UI Enhancements</span>
+    </footer>
+
+    
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

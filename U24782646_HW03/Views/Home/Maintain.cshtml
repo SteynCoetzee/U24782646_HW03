@@ -1,0 +1,183 @@
+﻿@{
+    ViewBag.Title = "Maintain Data";
+}
+<h2 class="mb-4 text-primary">Maintain Records</h2>
+
+<div class="row">
+
+    
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Staff Maintenance</span>
+                <a href="@Url.Action("Create", "Staffs")" class="btn btn-light btn-sm fw-bold">+ Create</a>
+            </div>
+            <div class="card-body">
+                <input id="staffFirst" class="form-control mb-2" placeholder="First Name" />
+                <input id="staffLast" class="form-control mb-2" placeholder="Last Name" />
+                <input id="staffEmail" class="form-control mb-2" placeholder="Email" />
+                <input id="staffPhone" class="form-control mb-2" placeholder="Phone" />
+                <input id="staffStore" class="form-control mb-2" placeholder="Store ID" />
+                <input id="staffManager" class="form-control mb-2" placeholder="Manager ID" />
+            </div>
+            <div class="card-footer text-center">
+               
+                <a id="deleteStaff" href="#" class="btn btn-danger me-2">Delete</a>
+                <a id="editStaff" href="#" class="btn btn-warning me-2">Edit</a>
+                <hr />
+                
+                <button id="prevStaff" class="btn btn-outline-secondary me-2">← Previous</button>
+                <button id="nextStaff" class="btn btn-outline-primary">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Customer Maintenance</span>
+                <a href="@Url.Action("Create", "Customers")" class="btn btn-light btn-sm fw-bold">+ Create</a>
+            </div>
+            <div class="card-body">
+                <input id="custFirst" class="form-control mb-2" placeholder="First Name" />
+                <input id="custLast" class="form-control mb-2" placeholder="Last Name" />
+                <input id="custEmail" class="form-control mb-2" placeholder="Email" />
+                <input id="custPhone" class="form-control mb-2" placeholder="Phone" />
+                <input id="custCity" class="form-control mb-2" placeholder="City" />
+                <input id="custState" class="form-control mb-2" placeholder="State" />
+            </div>
+            <div class="card-footer text-center">
+                
+                <a id="deleteCust" href="#" class="btn btn-danger me-2">Delete</a>
+                <a id="editCust" href="#" class="btn btn-warning me-2">Edit</a>
+                <hr />
+                
+                <button id="prevCust" class="btn btn-outline-secondary me-2">← Previous</button>
+                <button id="nextCust" class="btn btn-outline-primary">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Product Maintenance</span>
+                <a href="@Url.Action("Create", "Products")" class="btn btn-dark btn-sm fw-bold">+ Create</a>
+            </div>
+            <div class="card-body">
+                <input id="prodName" class="form-control mb-2" placeholder="Product Name" />
+                <input id="prodModel" class="form-control mb-2" placeholder="Model Year" />
+                <input id="prodPrice" type="number" step="0.01" class="form-control mb-2" placeholder="List Price" />
+
+                
+                <div class="text-center mt-3">
+                    <img id="prodImg" src="~/Content/Images/default.png"
+                         alt="Brand Image"
+                         class="img-fluid rounded shadow-sm border"
+                         style="max-height:180px;" />
+                    <div id="brandLabel" class="mt-2 fw-bold text-secondary"></div>
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                
+                <a id="deleteProd" href="#" class="btn btn-danger me-2">Delete</a>
+                <a id="editProd" href="#" class="btn btn-warning me-2">Edit</a>
+                <hr />
+                
+                <button id="prevProd" class="btn btn-outline-secondary me-2">← Previous</button>
+                <button id="nextProd" class="btn btn-outline-primary">Next →</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script>
+    
+    let staff = [], sIndex = 0;
+    $.getJSON('@Url.Action("GetAllStaff", "Home")', d => { staff = d; fillStaff(); });
+    function fillStaff() {
+        if (staff.length === 0) return;
+        const s = staff[sIndex];
+        $("#staffFirst").val(s.FirstName);
+        $("#staffLast").val(s.LastName);
+        $("#staffEmail").val(s.Email);
+        $("#staffPhone").val(s.Phone);
+        $("#staffStore").val(s.StoreId);
+        $("#staffManager").val(s.ManagerId);
+        $("#editStaff").attr("href", "@Url.Action("Edit", "Staffs")/" + s.StaffId);
+        $("#deleteStaff").off("click").on("click", () => {
+            if (confirm("Delete this staff member?"))
+                window.location.href = "@Url.Action("Delete", "Staffs")/" + s.StaffId;
+        });
+    }
+    $("#nextStaff").click(() => { sIndex = (sIndex + 1) % staff.length; fillStaff(); });
+    $("#prevStaff").click(() => { sIndex = (sIndex - 1 + staff.length) % staff.length; fillStaff(); });
+
+    
+    let cust = [], cIndex = 0;
+    $.getJSON('@Url.Action("GetAllCustomers", "Home")', d => { cust = d; fillCust(); });
+    function fillCust() {
+        if (cust.length === 0) return;
+        const c = cust[cIndex];
+        $("#custFirst").val(c.FirstName);
+        $("#custLast").val(c.LastName);
+        $("#custEmail").val(c.Email);
+        $("#custPhone").val(c.Phone);
+        $("#custCity").val(c.City);
+        $("#custState").val(c.State);
+        $("#editCust").attr("href", "@Url.Action("Edit", "Customers")/" + c.CustomerId);
+        $("#deleteCust").off("click").on("click", () => {
+            if (confirm("Delete this customer?"))
+                window.location.href = "@Url.Action("Delete", "Customers")/" + c.CustomerId;
+        });
+    }
+    $("#nextCust").click(() => { cIndex = (cIndex + 1) % cust.length; fillCust(); });
+    $("#prevCust").click(() => { cIndex = (cIndex - 1 + cust.length) % cust.length; fillCust(); });
+
+    
+    let prod = [], pIndex = 0;
+    $.getJSON('@Url.Action("GetAllProducts", "Home")', d => { prod = d; fillProd(); });
+
+    function fillProd() {
+        if (prod.length === 0) return;
+        const p = prod[pIndex];
+        $("#prodName").val(p.ProductName);
+        $("#prodModel").val(p.ModelYear);
+        $("#prodPrice").val(p.ListPrice);
+        $("#editProd").attr("href", "@Url.Action("Edit", "Products")/" + p.ProductId);
+        $("#deleteProd").off("click").on("click", () => {
+            if (confirm("Delete this product?"))
+                window.location.href = "@Url.Action("Delete", "Products")/" + p.ProductId;
+        });
+
+        
+        const base = "@Url.Content("~/Content/Images/")";
+        const brandName = (p.BrandName || "").trim().toLowerCase();
+        $("#brandLabel").text(p.BrandName || "");
+
+        const safeName = brandName.replace(/\s+/g, "_");
+        const candidates = [`${safeName}.jpg`, `${safeName}.jpeg`, `${safeName}.png`];
+
+        tryImage(candidates, 0, base);
+    }
+
+    function tryImage(list, index, base) {
+        if (index >= list.length) {
+            $("#prodImg").attr("src", base + "default.png");
+            return;
+        }
+        const imgPath = base + list[index];
+        const testImg = new Image();
+        testImg.onload = function () { $("#prodImg").attr("src", imgPath); };
+        testImg.onerror = function () { tryImage(list, index + 1, base); };
+        testImg.src = imgPath;
+    }
+
+    $("#nextProd").click(() => { pIndex = (pIndex + 1) % prod.length; fillProd(); });
+    $("#prevProd").click(() => { pIndex = (pIndex - 1 + prod.length) % prod.length; fillProd(); });
+    </script>
+}
